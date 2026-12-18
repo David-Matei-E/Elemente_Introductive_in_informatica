@@ -1,0 +1,41 @@
+Tema 9: Un apel pentru două canale de notificare
+
+1. Cod Java
+
+class Notificare {
+    void trimite() {
+        System.out.println("Se trimite o notificare...");
+    }
+}
+
+class Email extends Notificare {
+    @Override
+    void trimite() {
+        System.out.println("Email trimis.");
+    }
+}
+
+class SMS extends Notificare {
+    @Override
+    void trimite() {
+        System.out.println("SMS trimis.");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Notificare[] lista = { new Email(), new SMS() };
+        for (Notificare n : lista) {
+            n.trimite();
+        }
+    }
+}
+
+2. Output
+
+Email trimis.
+SMS trimis.
+
+3. De ce funcționează (polimorfism)
+
+Deși vectorul este de tip Notificare[], putem pune în el obiecte Email și SMS pentru că ambele moștenesc clasa Notificare. La apelul n.trimite() din buclă nu avem nevoie de if/else: Java decide automat la rulare ce metodă să apeleze, în funcție de tipul real al obiectului.

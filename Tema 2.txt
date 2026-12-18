@@ -1,0 +1,32 @@
+Tema 2: Controlul cifrelor unui identificator
+
+1. Pseudocod
+
+citește n
+dacă n = 0 atunci
+    suma ← 0
+    contor ← 1
+altfel
+    suma ← 0
+    contor ← 0
+    cât timp n > 0 execută
+        cifra ← n mod 10
+        suma ← suma + cifra
+        contor ← contor + 1
+        n ← n div 10
+
+scrie "Suma cifrelor: ", suma
+scrie "Numărul de cifre: ", contor
+
+2. Tabel de execuție pentru n = 5072
+
+Pas	     n (înainte)	cifra (n mod 10)	suma	contor	n (după div 10)
+Inițial	5072	         -	                   0	             0	             5072
+1	        5072	         2	                   2	             1	             507
+2	        507	                 7	                   9	             2	             50
+3	        50	                 0	                   9	             3  	     5
+4	        5	                 5	                 14	             4	             0
+
+Când n ajunge la 0, bucla se oprește. Rezultatul final: suma = 14, numărul de cifre = 4.
+3. Cazul n = 0 și oprirea buclei
+Dacă n = 0, suma cifrelor e 0, iar numărul de cifre e 1. Fără tratarea separată, bucla cât timp n > 0 nici nu ar intra în execuție. Bucla se termină mereu deoarece la fiecare pas împărțim întreg n la 10, tăind câte o cifră până ajungem la 0.

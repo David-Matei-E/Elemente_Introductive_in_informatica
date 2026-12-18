@@ -1,0 +1,38 @@
+Tema 3: Raport de latență care nu ascunde incidente
+
+1. Pseudocod
+
+citește lista
+dacă lungime(lista) = 0 atunci
+    scrie "FĂRĂ DATE"
+altfel
+    suma ← 0
+    max ← lista[0]
+    alerta ← fals
+    pentru fiecare x din lista execută
+        suma ← suma + x
+        dacă x > max atunci
+            max ← x
+        dacă x > 30 atunci
+            alerta ← adevărat
+    media ← suma / lungime(lista)
+    scrie "Media: ", media
+    scrie "Maxim: ", max
+    dacă alerta = adevărat atunci
+        scrie "ALERTĂ"
+    altfel
+        scrie "Fără alertă"
+
+2. Rezultate pentru cele trei liste
+
+•	[14, 18, 41, 12]: suma = 85, media = 21.25 ms, maxim = 41 ms → ALERTĂ (41 > 30).
+•	[]: FĂRĂ DATE (nu avem elemente pentru maxim și nu putem împărți la 0 pentru medie).
+•	[30]: media = 30, maxim = 30, fără alertă (limita este de cel mult 30 ms, deci 30 încă este ok).
+
+3. Urmărire pentru [14, 18, 41, 12]
+
+•	Inițial: suma = 0, max = 14, alerta = fals
+•	x = 14: suma = 14, max = 14, alerta = fals
+•	x = 18: suma = 32, max = 18, alerta = fals
+•	x = 41: suma = 73, max = 41, alerta = adevărat
+•	x = 12: suma = 85, max = 41, alerta = adevărat

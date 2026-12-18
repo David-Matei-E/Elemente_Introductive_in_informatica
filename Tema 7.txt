@@ -1,0 +1,32 @@
+Tema 7: Două cărți, două stări independente
+
+1. Cod Java
+
+class Carte {
+    String titlu;
+    int pagini;
+
+    void afiseaza() {
+        System.out.println(titlu + ", " + pagini + " de pagini");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Carte a = new Carte();
+        a.titlu = "Algoritmi";
+        a.pagini = 120;
+
+        Carte b = new Carte();
+        b.titlu = "Web";
+        b.pagini = 80;
+
+        a.pagini = 130;
+
+        a.afiseaza();
+        b.afiseaza();
+    }
+}
+2. Output
+Algoritmi, 130 de pagini
+Web, 80 de pagini

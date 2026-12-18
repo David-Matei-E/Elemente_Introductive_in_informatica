@@ -1,0 +1,21 @@
+Tema 5: Un calculator fără trunchiere
+
+1. Cod Python
+
+a = int(input("a = "))
+b = int(input("b = "))
+suma = a + b
+produs = a * b
+media = (a + b) / 2
+print("suma =", suma)
+print("produs =", produs)
+print("media =", media)
+
+2. Teste|
+
+•	a = 5, b = -2: suma = 3, produs = -10, media = 1.5
+•	a = 7, b = 4: suma = 11, produs = 28, media = 5.5
+
+3. Despre trunchiere
+
+În Python, / face mereu împărțire reală (ex. 3 / 2 = 1.5), spre deosebire de // care taie zecimalele. În C, dacă a și b sunt int, (a + b) / 2 ar trunchia rezultatul la întreg. Ca să evităm asta în C, împărțim la 2.0 ((a + b) / 2.0) și afișăm rezultatul ca număr real (%.2f sau %.1f).

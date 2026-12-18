@@ -1,0 +1,54 @@
+Tema 8: Un cont cu reguli care nu pot fi ocolite
+
+1. Cod Java
+
+class ContBancar {
+    private double sold;
+
+    ContBancar(double soldInitial) {
+        this.sold = soldInitial;
+    }
+
+    double getSold() {
+        return sold;
+    }
+
+    void depune(double suma) {
+        if (suma > 0) {
+            sold += suma;
+        } else {
+            System.out.println("Depunere refuzată: " + suma);
+        }
+    }
+
+    void retrage(double suma) {
+        if (suma > 0 && suma <= sold) {
+            sold -= suma;
+        } else {
+            System.out.println("Retragere refuzată: " + suma);
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        ContBancar cont = new ContBancar(100);
+        cont.depune(50);
+        System.out.println("Sold după depune(50): " + cont.getSold());
+        cont.retrage(120);
+        System.out.println("Sold după retrage(120): " + cont.getSold());
+        cont.retrage(40);
+        System.out.println("Sold după retrage(40): " + cont.getSold());
+        cont.depune(-10);
+        System.out.println("Sold după depune(-10): " + cont.getSold());
+    }
+}
+
+2. Urmărirea operațiilor
+
+•	Inițial: sold = 100
+•	depune(50) → valid → sold = 150
+•	retrage(120) → valid (120 <= 150) → sold = 30
+•	retrage(40) → refuzat (fonduri insuficiente) → sold = 30
+•	depune(-10) → refuzat (sumă negativă) → sold = 30
+Sold final: 30

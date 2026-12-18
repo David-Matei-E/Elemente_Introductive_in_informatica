@@ -1,0 +1,29 @@
+Tema 11: Pagină semantică de proiect
+
+1. Cod HTML (index.html)
+
+<!doctype html>
+<html lang="ro">
+<head>
+    <meta charset="utf-8">
+    <title>Proiectul meu - Catalog Cărți</title>
+</head>
+<body>
+    <h1>Catalog de cărți</h1>
+    <h2>Descrierea proiectului</h2>
+    <p>O aplicație simplă care ține evidența cărților dintr-o bibliotecă.</p>
+    <h2>Tehnologii folosite</h2>
+    <p>Pentru realizarea proiectului am folosit următoarele tehnologii:</p>
+    <ul>
+        <li>Java</li>
+        <li>HTML</li>
+        <li>C++</li>
+    </ul>
+    <a href="https://fmi.univ-ovidius.ro">Site-ul FMI</a>
+</body>
+</html>
+
+2. Scurtă explicație
+
+•	În <head> avem metadatele care nu apar în conținutul propriu-zis al paginii: <meta charset="utf-8"> (pentru diacritice) și <title>, care se vede doar în tab-ul browserului.
+•	În <body> intră tot ce vede utilizatorul pe ecran: titlurile (<h1>, <h2>), paragrafele (<p>), lista (<ul> / <li>) și linkul (<a>).

@@ -1,0 +1,33 @@
+Tema 6: O funcție robustă pentru semn și paritate
+
+1. Funcția classify(n) în Python
+
+def classify(n):
+    if n > 0:
+        semn = "pozitiv"
+    elif n < 0:
+        semn = "negativ"
+    else:
+        semn = "zero"
+
+    if n != 0:
+        if n % 2 == 0:
+            paritate = "par"
+        else:
+            paritate = "impar"
+        return semn, paritate
+    else:
+        return semn, None
+
+2. Rezultate
+
+•	-8: ("negativ", "par")
+•	0: ("zero", None) — zero nu intră la paritate în această logică
+•	13: ("pozitiv", "impar")
+
+3. Defecte posibile și rezolvări
+
+Tip defect	         Exemplu	                                                                                                    Cum se rezolvă
+Sintaxă	   Lipsesc : după if sau indentarea e greșită	                           Punem : la finalul condiției și aliniem corect blocul
+Logică	   Folosim doar if n > 0 / else, iar 0 iese ca "negativ"	           Adăugăm ramura elif n < 0 ca să separăm 0
+Execuție	   Apelăm classify("abc") și primim TypeError	                   Convertim intrarea cu int(...) sau validăm tipul înainte

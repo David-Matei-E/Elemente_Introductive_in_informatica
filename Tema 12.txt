@@ -1,0 +1,30 @@
+Tema 12: Trei defecte într-un formular
+
+1. Defectele și efectele lor
+
+•	for="mail" nu se potrivește cu id="email", așa că eticheta nu mai e legată de câmp (dacă apeși pe „Email:”, nu se focusează inputul și nici cititoarele de ecran nu fac asocierea).
+•	Lipsește atributul name de pe <input>, deci la trimiterea formularului valoarea scrisă de utilizator nu pleacă spre server.
+•	Un rând din tabel are doar 2 celule deși antetul are 3 coloane, ceea ce lasă tabelul nealiniat.
+
+2. Formularul corectat
+
+<form>
+    <label for="email">Email:</label>
+    <input id="email" name="email" type="email" required>
+    <button type="submit">Trimite</button>
+</form>
+
+3. Tabelul complet
+
+<table border="1">
+    <tr>
+        <th>Produs</th>
+        <th>Stoc</th>
+        <th>Preț</th>
+    </tr>
+    <tr>
+        <td>Pix</td>
+        <td>20</td>
+        <td>3 lei</td>
+    </tr>
+</table>

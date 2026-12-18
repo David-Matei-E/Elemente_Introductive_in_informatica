@@ -1,0 +1,28 @@
+Tema 1: Monitor de valori și alertă
+
+1. Pseudocod
+citește a, b, c
+prag ← -3
+max ← a
+
+dacă b > max atunci
+    max ← b
+dacă c > max atunci
+    max ← c
+
+dacă max > prag atunci
+    scrie "ALERTĂ: maximul este ", max
+altfel
+    scrie "Fără alertă. Maximul este ", max
+
+2. Urmărire pentru a = -4, b = -9, c = -2 (prag = -3)
+•	Pornim cu max = -4.
+•	Comparăm b cu max: -9 > -4 este fals, deci max rămâne -4.
+•	Comparăm c cu max: -2 > -4 este adevărat, așa că max devine -2.
+•	Verificăm pragul: -2 > -3 este adevărat, deci se afișează ALERTĂ (maximul este -2).
+
+3. Test pentru a = 7, b = 5, c = 6 (prag = 7)
+•	Pornim cu max = 7.
+•	5 > 7 este fals și 6 > 7 este fals, deci max rămâne 7.
+•	La final, 7 > 7 este fals, așa că nu se declanșează alerta (maximul este 7).
+•	Alerta pornește doar când maximul depășește strict pragul (>). La egalitate, condiția nu este îndeplinită.

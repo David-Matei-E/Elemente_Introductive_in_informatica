@@ -1,0 +1,45 @@
+Tema 10: Un dreptunghi C++ care se apără
+
+1. Cod C++
+
+#include <iostream>
+using namespace std;
+
+class Dreptunghi {
+private:
+    double latime, inaltime;
+
+public:
+    Dreptunghi(double l, double h) : latime(l), inaltime(h) {}
+
+    double aria() {
+        return latime * inaltime;
+    }
+
+    void setLatime(double l) {
+        if (l > 0) {
+            latime = l;
+        } else {
+            cout << "Latime invalida: " << l << "\n";
+        }
+    }
+};
+
+int main() {
+    Dreptunghi d(4, 2.5);
+    cout << "Aria initiala: " << d.aria() << "\n";
+    d.setLatime(-2);
+    cout << "Aria dupa setLatime(-2): " << d.aria() << "\n";
+    return 0;
+}
+
+2. Output
+
+Aria initiala: 10
+Latime invalida: -2
+Aria dupa setLatime(-2): 10
+
+3. Două diferențe față de Java
+
+•	În C++ definiția clasei se încheie cu };, în Java doar cu }.
+•	În C++ putem declara obiectul direct (Dreptunghi d(4, 2.5);), fără cuvântul cheie new, pe când în Java se folosește new.
